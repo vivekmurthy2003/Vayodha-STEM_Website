@@ -1,0 +1,23 @@
+const $=id=>document.getElementById(id);
+const courses=[
+['Robotics','Robotics','Connect motors, sensors and an Arduino controller. Students write a rule, watch the robot move and use measurements to refine their code.','Can a rover stop before a cardboard wall three times in a row?','M12 3v4M5 7h14v13H5zM9 12v2m6-2v2M2 11v5m20-5v5M10 17h4'],
+['Drones','Drone technology','Study lift, electronic speed controllers and GPS using unpowered parts and simulation. Explore how aerial surveys help farmers inspect crops.','Plan a flight path that maps the whole garden without gaps.','M5 5l14 14M19 5 5 19M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0'],
+['IoT','Internet of Things','Connect a sensor to a dashboard and watch readings change in real time. Teams explore smart homes, weather stations and agriculture.','Choose a soil moisture threshold that triggers a watering alert.','M2 8Q12 -1 22 8M5 12Q12 5 19 12M8 16Q12 12 16 16M11 20h2'],
+['AI','Artificial intelligence','Test image classification and voice recognition with sample data. Students learn to question errors and discuss responsible use of data.','Will a model recognise the same object under different lighting?','M12 2Q12 12 2 12 12 12 12 22 12 12 22 12 12 12 12 2M19 2v5M16.5 4.5h5'],
+['Electronics','Electronics & embedded systems','Build low-voltage circuits with LEDs, switches, transistors and buzzers. Compare breadboards with printed circuit boards.','Use a light sensor to change the pitch of a buzzer as a shadow passes.','M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3'],
+['Coding','Programming','Move from visual blocks to Arduino C and Python. Students break a task into steps and test their logic one instruction at a time.','Write a loop that directs a robotic arm to sort coloured blocks.','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18']];
+courses.forEach(([name,title,descr,challenge,path],i)=>{
+ const el=document.createElement('button');el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+name;
+ el.onclick=()=>{for(const b of $('tracks').children)b.setAttribute('aria-pressed',b===el);$('subjectImg').src='tech'+i+'.jpg';$('subject').textContent=title;$('summary').textContent=descr;$('challenge').textContent=challenge};
+ $('tracks').append(el)
+});$('tracks').firstChild.click();
+[['Classes 1–2 · Early STEM','Explore force and balance with wheels, magnets and blocks. Fold a paper bridge and count how many counters it holds.','s0'],['Classes 3–5 · Robotics & coding','Use switches, buzzers and Scratch decisions to build a model streetlight that turns on when the room gets dark.','school'],['Classes 6–9 · Robotics, AI & IoT','Test a four-legged robot model, build a plant monitor or program a line follower. Teams document each change and demonstrate the result.','lab1']].forEach(([title,body,img],i)=>{
+const row=document.createElement('div');row.className='grade';row.innerHTML='<button aria-controls="grade'+i+'">'+title+'</button><p id="grade'+i+'">'+body+'</p>';
+row.firstChild.onclick=()=>{for(const r of $('grades').children){r.firstChild.setAttribute('aria-expanded',r===row);r.lastChild.hidden=r!==row}$('gradeImg').src=img+'.jpg'};$('grades').append(row)
+});$('grades').firstChild.firstChild.click();
+function menu(open){$('nav').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);$('menu').textContent=open?'×':'☰'}
+$('menu').onclick=()=>menu(!$('nav').classList.contains('open'));$('nav').onclick=()=>menu(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const dialog=document.querySelector('dialog'),form=$('enquiry');document.querySelectorAll('.demo').forEach(b=>b.onclick=()=>{menu(false);dialog.showModal()});$('close').onclick=()=>dialog.close();
+function draft(){let d=new FormData(form);return 'Hello Vayodha Technologies,\n\nI would like to arrange a STEM and robotics demonstration for '+d.get('school')+'.\nClasses and students: '+d.get('group')+'\n'+d.get('notes')+'\n\nRegards,\n'+d.get('person')}
+form.onsubmit=e=>{e.preventDefault();location.href='mailto:vayodha.technologies@gmail.com?subject=School%20demo%20request&body='+encodeURIComponent(draft());$('message').textContent='If your mail app did not open, copy the enquiry and email vayodha.technologies@gmail.com.'};
+$('copy').onclick=async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(draft());$('message').textContent='Copied. Send to vayodha.technologies@gmail.com.'}catch{$('message').textContent=draft()+' — Send to vayodha.technologies@gmail.com.'}}
